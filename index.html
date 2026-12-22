@@ -33,7 +33,7 @@ button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
  <span class="sep"></span>
  <span id="cols"></span>
  <select id="wd"><option value="2">細</option><option value="4" selected>中</option><option value="7">太</option></select>
- <select id="sz"><option value="16">文字 小</option><option value="22" selected>文字 中</option><option value="30">文字 大</option></select>
+ <select id="sz"><option value="12">文字 12</option><option value="14">文字 14</option><option value="16">文字 16</option><option value="18">文字 18</option><option value="20">文字 20</option><option value="22" selected>文字 22</option><option value="26">文字 26</option><option value="30">文字 30</option><option value="36">文字 36</option><option value="44">文字 44</option></select>
  <label style="font-size:13px"><input type="checkbox" id="fill"> 四角・楕円の背景を塗る</label>
  <span class="sep"></span>
  <button id="undo">元に戻す</button><button id="clr">全消去</button><button id="exp">画像として書き出し</button>
@@ -99,7 +99,9 @@ ov.addEventListener('pointerdown',e=>{if(!hasDoc())return;e.preventDefault();con
  cur=tool==='pen'?{t:'pen',p:[[x,y]],c:color,w}:'()[]<>'.includes(tool)?{t:'br',k:tool,x1:x,y1:y,x2:x,y2:y,c:color,w,sz}:{t:tool,x1:x,y1:y,x2:x,y2:y,c:color,w,f:$('fill').checked}});
 ov.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pos(e);if(tool==='erase'){erase(x,y);return}
  if(!cur)return;if(cur.t==='pen')cur.p.push([x,y]);else{cur.x2=x;cur.y2=y}redraw()});
-const end=()=>{if(!drawing)return;drawing=false;if(cur){list().push(cur);cur=null;redraw()}};
+const end=()=>{if(!drawing)return;drawing=false;if(cur){list().push(cur);
+ const pair={'(' :')','[':']','<':'>'}[cur.k];cur=null;redraw();
+ if(pair){tool=pair;sync()}}};
 ov.addEventListener('pointerup',end);ov.addEventListener('pointercancel',end);
 let editObj=null;
 function openText(x,y,existing){
